@@ -1,5 +1,5 @@
 // Snowrider: Offline-Speicher. Fasst nur Speicher an, die mit «snowrider-» beginnen, und nur Dateien im eigenen Ordner.
-const V='snowrider-v2',FILES=['./','./index.html','./snowrider.webmanifest','./snowrider-192.png','./snowrider-512.png','./snowrider-touch.png'];
+const V='snowrider-v3',FILES=['./','./index.html','./snowrider.webmanifest','./snowrider-192.png','./snowrider-512.png','./snowrider-touch.png'];
 const HOME=new URL('./',self.location).href;
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('snowrider-')&&n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
